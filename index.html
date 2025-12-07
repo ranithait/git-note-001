@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive GIT Note: Computer Systems - Extreme Edition (Dark)</title>
+    <style>
+        /* --- DARK THEME OVERHAUL --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #e0e0e0; /* Light text */
+            background-color: #1a1a2e; /* Dark base color (Deep Indigo) */
+            /* Dark Dotted Pattern */
+            background-image: radial-gradient(#3a3a4e 1px, transparent 1px);
+            background-size: 15px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #2a2a44; /* Darker container background */
+            padding: 30px;
+            border-radius: 15px; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); /* Stronger shadow for contrast */
+            min-height: 500px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* --- TOP CONTROL LAYOUT (For Toggle, Clock, and Print) --- */
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        /* Ensure all buttons (toggle and print) are grouped */
+        .control-buttons-group {
+            display: flex;
+            gap: 10px; /* Space between the buttons */
+        }
+
+        h1 {
+            color: #90caf9; /* Light Blue */
+            border-bottom: 3px solid #64b5f6;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #ffcc80; /* Light Amber */
+            margin-top: 30px;
+            border-left: 5px solid #ffcc80; 
+            padding-left: 10px;
+        }
+        h3 {
+             color: #c5e1a5; /* Light Green */
+             margin-top: 20px;
+             margin-bottom: 10px;
+        }
+        hr {
+            border-color: #404064;
+        }
+
+        /* --- DARK EMBOSSED BUTTON STYLING (Neuromorphism) --- */
+        .embossed-style {
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: #e0e0e0; 
+            box-shadow: 
+                5px 5px 10px #141424,
+                -5px -5px 10px #404064,
+                inset 1px 1px 3px rgba(255, 255, 255, 0.1), 
+                inset -1px -1px 3px rgba(0, 0, 0, 0.4); 
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            outline: none;
+        }
+
+        .embossed-style:hover {
+            box-shadow: 
+                2px 2px 4px #141424,
+                -2px -2px 4px #404064,
+                inset 1px 1px 2px rgba(255, 255, 255, 0.2),
+                inset -1px -1px 2px rgba(0, 0, 0, 0.5);
+            transform: scale(1.02);
+        }
+
+        .embossed-style:active {
+            box-shadow: 
+                inset 5px 5px 10px #141424, 
+                inset -5px -5px 10px #404064;
+            transform: scale(0.98);
+        }
+
+        /* Specific Button styles */
+        .language-toggle {
+            background-color: #ff8a65;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .pdf-print-button {
+             background-color: #00bcd4; /* Cyan/Teal for Print button */
+             padding: 10px 15px;
+             border-radius: 8px;
+        }
+
+        .next-button-container {
+            text-align: right;
+            margin-top: 20px;
+            display: none;
+        }
+        .next-button {
+            background-color: #90caf9;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+        
+        /* --- START SCREEN STYLES (MODIFIED) --- */
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .joker-emoji {
+            color: #e0e0e0;
+            font-size: 5em; /* BIGGER JOKER */
+            margin-bottom: 20px;
+            animation: pulse-color 5s infinite alternate;
+        }
+        @keyframes pulse-color {
+            0% { color: #e0e0e0; text-shadow: 0 0 5px #ffcc80; }
+            100% { color: #ffcc80; text-shadow: 0 0 10px #e0e0e0; }
+        }
+
+        .start-button-wrapper {
+            position: relative; 
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .start-button {
+            background-color: #4CAF50; 
+            width: 100px; 
+            height: 100px;
+            padding: 0;
+            border-radius: 50%; /* ROUND BUTTON */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            text-transform: uppercase;
+        }
+        .start-button-outer {
+            position: absolute;
+            width: 110px; 
+            height: 110px;
+            top: -5px;
+            left: -5px;
+            border-radius: 50%;
+            border: 3px solid; 
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* --- ANALOG CLOCK STYLING --- */
+        .analog-clock {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #141424; /* Very dark background */
+            border: 3px solid #ffcc80; /* Light Amber border */
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) inset, 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .center-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #90caf9; /* Light Blue */
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 3px;
+            /* Start all hands at 0 degrees (12 o'clock) */
+            transform: rotate(0deg); 
+        }
+
+        .hour {
+            width: 4px;
+            height: 25px;
+            background-color: #c5e1a5; /* Light Green */
+            z-index: 10;
+        }
+
+        .minute {
+            width: 3px;
+            height: 35px;
+            background-color: #ffcc80; /* Light Amber */
+            z-index: 12;
+        }
+
+        .second {
+            width: 1px;
+            height: 38px;
+            background-color: #ff8a65; /* Red-Orange */
+            z-index: 14;
+            /* Second hand should snap, others transition smoothly */
+            transition: transform 0.1s linear; 
+        }
+        .hour, .minute {
+             transition: transform 0.5s cubic-bezier(0.4, 2.3, 0.6, 1.0);
+        }
+
+        /* --- HINT EMOJI STYLING (Waving Button) --- */
+        #hint-emoji-container {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        .hint-emoji {
+            font-size: 3em;
+            padding: 10px;
+            border-radius: 50%;
+            background: #FFD700;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.8);
+            line-height: 1;
+            /* Apply both vertical and horizontal wave animations (Floating) */
+            animation: wave-x 3s infinite ease-in-out alternate, 
+                       wave-y 4s infinite ease-in-out alternate;
+        }
+
+        /* Waving Keyframes (Horizontal and Vertical Floating) */
+        @keyframes wave-x {
+            from { transform: translateX(0); }
+            to { transform: translateX(10px); }
+        }
+        @keyframes wave-y {
+            from { transform: translateY(0); }
+            to { transform: translateY(15px); }
+        }
+
+        /* --- HINT POPUP STYLING (Colored Popup) --- */
+        #hint-popup-overlay {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #hint-popup-box {
+            width: 90%;
+            max-width: 500px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.9);
+            position: relative;
+            border: 3px solid #fff;
+            animation: popup-bounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popup-bounce {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        #hint-popup-box h3 {
+            color: white;
+            margin-top: 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        #hint-popup-box p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin: 15px 0 0 0;
+        }
+
+        #hint-popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            line-height: 28px;
+            text-align: center;
+        }
+        
+        /* --- Existing Animation Fixes (Preserved) --- */
+        @keyframes staggered-fade-in {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation p,
+        .explanation ul > li,
+        .explanation h3,
+        .explanation .example-box,
+        .explanation table,
+        .explanation .question-set {
+            opacity: 0; 
+            transition: none; 
+        }
+        
+        .explanation .anim-ready {
+            opacity: 0; 
+            animation: staggered-fade-in 0.5s ease-out forwards;
+        }
+
+        /* ================================================
+        |            PRINT STYLES FOR PDF              |
+        ================================================
+        */
+        @media print {
+            body {
+                background: white !important; /* White background for print */
+                color: black !important;      /* Black text for print */
+                padding: 0;
+            }
+
+            .container {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 10px !important;
+                box-shadow: none !important;
+                background: white !important;
+            }
+
+            /* Hide all interactive/unnecessary elements for print */
+            .top-controls, 
+            #start-screen, 
+            .next-button-container, 
+            #hint-emoji-container,
+            #hint-popup-overlay,
+            .topic-header .arrow-text, /* Hide 'Expand Me' */
+            .emoji-pointer, /* Hide topic emoji */
+            .recap-question-num, /* Keep Q1, Q2 visible, but hide the surrounding fluff if any */
+            .question-header { /* Hide the header from the print-out to ensure all answers show */
+                display: none !important;
+            }
+            
+            /* Ensure all content is visible and all collapsed sections are expanded */
+            .topic-section {
+                display: block !important;
+                border: 1px solid #ccc;
+                padding: 10px;
+                margin-bottom: 15px;
+                break-inside: avoid; /* Prevent topic sections from being split across pages */
+            }
+            
+            .topic-header {
+                 /* Make the header look like a simple title */
+                 background: #f0f0f0 !important; 
+                 color: #333 !important;
+                 cursor: default !important;
+                 padding: 5px 10px;
+                 margin-bottom: 5px;
+            }
+
+            .explanation {
+                display: block !important; /* Force all explanations to show */
+                opacity: 1 !important;
+                transition: none !important;
+            }
+
+            /* Force all language elements to be visible in print, then hide the non-primary one */
+            .english-text, .sinhala-text {
+                display: block !important;
+            }
+            
+            /* Choose which language to display based on the current state */
+            /* The primary language will be the one without the display: none property */
+            .sinhala-text {
+                display: none !important; /* Hide Sinhala if English is the primary print lang */
+            }
+            body.sinhala-print .english-text {
+                display: none !important;
+            }
+            body.sinhala-print .sinhala-text {
+                display: block !important;
+            }
+            
+            /* Ensure text inside elements is black */
+            h1, h2, h3 {
+                color: #000 !important;
+            }
+            
+            /* Recap Answers: Show all answers */
+            .answer-box {
+                display: block !important; 
+                background: #eee !important;
+                padding: 5px 10px !important;
+                margin-top: 5px;
+                box-shadow: none !important;
+                border: 1px solid #ccc;
+                position: relative;
+            }
+            
+            /* Reset all animations */
+            .explanation * {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="top-controls">
+        <div class="control-buttons-group">
+            <div class="toggle-btn-container">
+                <button class="language-toggle embossed-style" id="lang-toggle">සිංහල / Sinhala</button>
+            </div>
+            
+            <div class="print-btn-container">
+                <button class="pdf-print-button embossed-style" onclick="printAsPDF()">
+                    <span class="english-text">🖨️ Print as PDF</span>
+                    <span class="sinhala-text" style="display: none;">🖨️ PDF ලෙස මුද්‍රණය කරන්න</span>
+                </button>
+            </div>
+        </div>
+        
+        <div id="analog-clock" class="analog-clock">
+            <div class="hand hour" id="hour-hand"></div>
+            <div class="hand minute" id="minute-hand"></div>
+            <div class="hand second" id="second-hand"></div>
+            <div class="center-dot"></div>
+        </div>
+    </div>
+    <h1 class="english-text">GIT NOTE 01: Computer System Components</h1>
+    <h1 class="sinhala-text" style="display: none;">සාමාන්‍ය තොරතුරු තාක්ෂණය 1 කොටස: පරිගණක පද්ධති සංරචක</h1>
+    <hr>
+    
+    <div id="start-screen" class="start-screen">
+        <div class="joker-emoji">🃏</div> <h2 class="english-text">Click the button to start the interactive note!</h2>
+        <h2 class="sinhala-text" style="display: none;">අන්තර්ක්‍රියාකාරී සටහන ආරම්භ කිරීමට බොත්තම ක්ලික් කරන්න!</h2>
+        <div class="start-button-wrapper" onclick="startNote()">
+            <div id="start-button-outer" class="start-button-outer" style="border-color: #ff6b6b;"></div>
+            <button class="start-button embossed-style">
+                <span class="english-text" style="display: block;">Click Me</span>
+                <span class="sinhala-text" style="display: none;">ක්ලික් කරන්න</span>
+            </button> </div>
+    </div>
+
+    <div class="topic-section" id="topic1">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation1')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic1"></span>
+                <span class="english-text">Basic Components, Firmware, and Bloatware</span>
+                <span class="sinhala-text" style="display: none;">මූලික සංරචක, ස්ථිරාංග, සහ Bloatware</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation1">
+            <p class="english-text">Computer systems consist of four core categories:
+                <ul>
+                    <li><strong>Hardware (දෘඪාංග):</strong> The physical parts.</li>
+                    <li><strong>Software (මෘදුකාංග):</strong> Programs and operating systems.</li>
+                    <li><strong>Firmware (ස්ථිරාංග):</strong> Low-level software embedded in hardware (e.g., BIOS, UEFI).</li>
+                    <li><strong>Liveware (ජීවාංග):</strong> The human element operating the system.</li>
+                </ul>
+            </p>
+            <p class="sinhala-text" style="display: none;">පරිගණක පද්ධති ප්‍රධාන කාණ්ඩ හතරකින් සමන්විත වේ:
+                <ul>
+                    <li><strong>දෘඪාංග (Hardware):</strong> ස්පර්ශ කළ හැකි භෞතික කොටස්.</li>
+                    <li><strong>මෘදුකාංග (Software):</strong> වැඩසටහන් සහ මෙහෙයුම් පද්ධති.</li>
+                    <li><strong>ස්ථිරාංග (Firmware):</strong> දෘඪාංගවල ස්ථිරවම කාවැදී ඇති පහළ මට්ටමේ මෘදුකාංග (උදා: BIOS, UEFI).</li>
+                    <li><strong>ජීවාංග (Liveware):</strong> පද්ධතිය ක්‍රියාත්මක කරන මානව අංගය.</li>
+                </ul>
+            </p>
+            <div class="example-box">
+                <strong class="english-text">Additional Fact: Bloatware</strong>
+                <strong class="sinhala-text" style="display: none;">අමතර කරුණ: Bloatware</strong>
+                <p class="english-text"><strong>Bloatware</strong> refers to pre-installed software on a new computer by hardware manufacturer that often slows down the system or is rarely used by the user, unnecessarily consuming system resources.</p>
+                <p class="sinhala-text" style="display: none;">Bloatware යනු නව පරිගණකයක නිශ්පාදකයාගේ අවශ්‍යතාවය මත ස්ථාපනය කර ඇති මෘදුකාංග වන අතර, ඒවා බොහෝ විට පද්ධතිය මන්දගාමී කරන හෝ පරිශීලකයා විසින් කලාතුරකින් භාවිතා කරන අතර, අනවශ්‍ය ලෙස පද්ධති සම්පත් පරිභෝජනය කරයි.</p>
+            </div>
+        </div>
+    </div>
+    <div class="next-button-container" id="next1">
+        <button class="next-button embossed-style" onclick="showNextTopic(2)">
+            <span class="english-text">Go to Next Topic >></span>
+            <span class="sinhala-text" style="display: none;">ඊළඟ මාතෘකාවට යන්න >></span>
+        </button>
+    </div>
+    
+    <h2 class="english-text">Processing and Storage Components</h2>
+    <h2 class="sinhala-text" style="display: none;">සැකසුම් සහ ගබඩා සංරචක</h2>
+
+    <div class="topic-section" id="topic2">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation_cpu')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic2"></span>
+                <span class="english-text">Central Processing Unit (CPU) Components</span>
+                <span class="sinhala-text" style="display: none;">මධ්‍ය සැකසුම් ඒකකයේ (CPU) සංරචක</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation_cpu">
+            <p class="english-text">The CPU (මධ්‍ය සැකසුම් ඒකකය) is the brain of the computer, executing instructions. Its core components include:
+                <ul>
+                    <li><strong>ALU (ගණිතමය හා තාර්කික ඒකකය):</strong> Performs all arithmetic and logical operations.</li>
+                    <li><strong>CU (Control Unit):</strong> Directs the operation of the processor and manages data flow.</li>
+                    <li><strong>Registers (රෙජිස්තර):</strong> Small, high-speed storage locations within the CPU used to hold data and instructions temporarily.</li>
+                </ul>
+            </p>
+            <p class="sinhala-text" style="display: none;">මධ්‍ය සැකසුම් ඒකකය (CPU) යනු පරිගණකයේ මොළය වන අතර එය උපදෙස් ක්‍රියාත්මක කරයි. එහි මූලික සංරචක ඇතුළත් වේ:
+                <ul>
+                    <li><strong>ALU (ගණිතමය හා තාර්කික ඒකකය):</strong> සියලුම ගණිතමය හා තාර්කික මෙහෙයුම් සිදු කරයි.</li>
+                    <li><strong>CU (Control Unit):</strong> ප්‍රොසෙසරයේ ක්‍රියාකාරිත්වය මෙහෙයවයි සහ දත්ත ප්‍රවාහය කළමනාකරණය.</li>
+                    <li><strong>Registers (රෙජිස්තර):</strong> දත්ත සහ උපදෙස් තාවකාලිකව රඳවා තබා ගැනීම සඳහා CPU තුළ ඇති කුඩා, අධිවේගී ගබඩා ස්ථාන වේ.</li>
+                </ul>
+            </p>
+        </div>
+    </div>
+    <div class="next-button-container" id="next2">
+        <button class="next-button embossed-style" onclick="showNextTopic(3)">
+            <span class="english-text">Go to Next Topic >></span>
+            <span class="sinhala-text" style="display: none;">ඊළඟ මාතෘකාවට යන්න >></span>
+        </button>
+    </div>
+    
+    <div class="topic-section" id="topic3">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation_storage')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic3"></span>
+                <span class="english-text">Ports and Optical Storage</span>
+                <span class="sinhala-text" style="display: none;">කෙවෙනි සහ ප්‍රකාශ මාධ්‍ය ගබඩාව</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation_storage">
+            <p class="english-text">A Port (කෙවෙනිය) is an interface that allows data to be sent or received. Common Ports (කෙවෙනි) include USB, HDMI, and Ethernet.</p>
+            <p class="sinhala-text" style="display: none;">කෙවෙනිය (Port) යනු දත්ත යැවීමට හෝ ලබා ගැනීමට ඉඩ සලසන අතුරුමුහුණතකි. පොදු කෙවෙනි (Ports) අතරට USB, HDMI, සහ Ethernet ඇතුළත් වේ。</p>
+            
+            <h3><span class="english-text">Optical Storage (ප්‍රකාශ මාධ්‍ය ගබඩාව)</span><span class="sinhala-text" style="display: none;">ප්‍රකාශ මාධ්‍ය ගබඩාව (Optical Storage)</span></h3>
+            <p class="english-text">This technology uses lasers to read and write data. Examples include CD-ROM, DVD, and Blu-ray discs. </p>
+            <p class="sinhala-text" style="display: none;">මෙම තාක්ෂණය දත්ත කියවීමට හා ලිවීමට ලේසර් කිරණ භාවිතා කරයි. උදාහරණ ලෙස CD-ROM, DVD, සහ Blu-ray තැටි දැක්විය හැකිය。</p>
+        </div>
+    </div>
+    <div class="next-button-container" id="next3">
+        <button class="next-button embossed-style" onclick="showNextTopic(4)">
+            <span class="english-text">Go to Next Topic >></span>
+            <span class="sinhala-text" style="display: none;">ඊළඟ මාතෘකාවට යන්න >></span>
+        </button>
+    </div>
+    <hr style="display:none;" id="hr1">
+
+    <h2 class="english-text" id="h2_output" style="display:none;">Hardware: Output Devices</h2>
+    <h2 class="sinhala-text" id="h2_output_sinhala" style="display: none;">දෘඪාංග: ප්‍රතිදාන උපාංග</h2>
+
+    <div class="topic-section" id="topic4">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation_output')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic4"></span>
+                <span class="english-text">Printers and Display Devices</span>
+                <span class="sinhala-text" style="display: none;">මුද්‍රණ යන්ත්‍ර සහ දර්ශන උපාංග</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation_output">
+            <p class="english-text">Output devices display or produce data and information from the computer.</p>
+            <p class="sinhala-text" style="display: none;">ප්‍රතිදාන උපාංග පරිගණකයෙන් දත්ත සහ තොරතුරු පෙන්වයි හෝ නිපදවයි。</p>
+
+            <h3><span class="english-text">Printers</span><span class="sinhala-text" style="display: none;">මුද්‍රණ යන්ත්‍ර</span></h3>
+            <p class="english-text">
+                <ul>
+                    <li>Impact Printers (ඝට්ටන මුද්‍රණ යන්ත්‍ර): Printers where the print head physically strikes the paper (Ex: Dot Matrix).</li>
+                    <li>Non-Impact Printers (ඝට්ටන නොවන මුද්‍රණ යන්ත්‍ර): Use heat, pressure, or ink spray (Ex: Inkjet, Laser).</li>
+                </ul>
+            </p>
+            <p class="sinhala-text" style="display: none;">
+                <ul>
+                    <li>ඝට්ටන මුද්‍රණ යන්ත්‍ර: මුද්‍රක හිස කඩදාසිය හා එකිනෙක ගැටෙන මුද්‍රණ යන්ත්‍ර (උදා: ඩොට් මැට්‍රික්ස්).</li>
+                    <li>ඝට්ටන නොවන මුද්‍රණ යන්ත්‍ර: තාපය, පීඩනය, හෝ තීන්ත ඉසීම භාවිතා කරන මුද්‍රණ යන්ත්‍ර (උදා: ඉන්ක්ජෙට්, ලේසර්).</li>
+                </ul>
+            </p>
+
+            <h3><span class="english-text">Display Devices</span><span class="sinhala-text" style="display: none;">දර්ශන උපාංග</span></h3>
+            <p class="english-text">Older monitors used CRT (කැතෝඩ කිරණ) technology. Modern projectors display output onto large screens (විශාල තිර වලට).</p>
+            <p class="sinhala-text" style="display: none;">පැරණි මොනිටර කැතෝඩ කිරණ (CRT) තාක්ෂණය භාවිතා කරන ලදී. නවීන ප්‍රොජෙක්ටර ප්‍රතිදානය විශාල තිර වලට ප්‍රදර්ශනය කරයි。</p>
+        </div>
+    </div>
+    <div class="next-button-container" id="next4">
+        <button class="next-button embossed-style" onclick="showNextTopic(5)">
+            <span class="english-text">Go to Next Topic >></span>
+            <span class="sinhala-text" style="display: none;">ඊළඟ මාතෘකාවට යන්න >></span>
+        </button>
+    </div>
+    <hr style="display:none;" id="hr2">
+
+    <h2 class="english-text" id="h2_number" style="display:none;">Number Systems and Encoding</h2>
+    <h2 class="sinhala-text" id="h2_number_sinhala" style="display: none;">සංඛ්‍යා පද්ධති සහ කේතීකරණය</h2>
+
+    <div class="topic-section" id="topic5">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation4')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic5"></span>
+                <span class="english-text">Positional Systems and Conversions</span>
+                <span class="sinhala-text" style="display: none;">ස්ථානීය පද්ධති සහ පරිවර්තන</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation4">
+            <p class="english-text">In Positional Systems, the value of a digit depends on its position.</p>
+            <p class="sinhala-text" style="display: none;">ස්ථානීය පද්ධතිවල, ඉලක්කමක අගය එහි පිහිටීම මත රඳා පවතී。</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th class="english-text">System</th>
+                        <th class="sinhala-text" style="display: none;">පද්ධතිය</th>
+                        <th class="english-text">Base</th>
+                        <th class="sinhala-text" style="display: none;">පාදය</th>
+                        <th class="english-text">Sinhala Terminology</th>
+                        <th class="sinhala-text" style="display: none;">සිංහල යෙදුම</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="english-text">Binary</td>
+                        <td class="sinhala-text" style="display: none;">ද්විමය</td>
+                        <td class="english-text">2</td>
+                        <td class="sinhala-text" style="display: none;">2</td>
+                        <td class="english-text">-</td>
+                        <td class="sinhala-text" style="display: none;">-</td>
+                    </tr>
+                    <tr>
+                        <td class="english-text">Octal (Base 8)</td>
+                        <td class="sinhala-text" style="display: none;">අෂ්ඨමය (පාදය 8)</td>
+                        <td class="english-text">8</td>
+                        <td class="sinhala-text" style="display: none;">8</td>
+                        <td class="english-text">අෂ්ඨමය</td>
+                        <td class="sinhala-text" style="display: none;">අෂ්ඨමය</td>
+                    </tr>
+                    <tr>
+                        <td class="english-text">Decimal (Base 10)</td>
+                        <td class="sinhala-text" style="display: none;">දශමය (පාදය 10)</td>
+                        <td class="english-text">10</td>
+                        <td class="sinhala-text" style="display: none;">10</td>
+                        <td class="english-text">දශමය</td>
+                        <td class="sinhala-text" style="display: none;">දශමය</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3><span class="english-text">Number Conversions</span><span class="sinhala-text" style="display: none;">සංඛ්‍යා පාද අතර පරිවර්තන</span></h3>
+            <p class="english-text">Methods are used to translate a number's value between bases (e.g., Base 10 to Binary, Binary to Base 8).</p>
+            <p class="sinhala-text" style="display: none;">සංඛ්‍යාවක අගය පාද අතර පරිවර්තනය කිරීමට ක්‍රම භාවිතා කරයි (උදා: දශම සිට ද්විමය දක්වා, ද්විමය සිට අෂ්ඨමය දක්වා)。</p>
+            
+            <h3><span class="english-text">Boolean Algebra</span><span class="sinhala-text" style="display: none;">බූලියානු වීජ ගණිතය</span></h3>
+            <p class="english-text">The behavior of logic gates is represented using Truth Tables (සත්‍යතා වගු/තර්ක වගු).</p>
+            <p class="sinhala-text" style="display: none;">තර්ක ද්වාරවල හැසිරීම නිරූපණය කරනු ලබන්නේ සත්‍යතා වගු/තර්ක වගු භාවිතා කරමිනි。</p>
+        </div>
+    </div>
+    <div class="next-button-container" id="next5">
+        <button class="next-button embossed-style" onclick="showNextTopic(6)">
+            <span class="english-text">Go to Next Topic >></span>
+            <span class="sinhala-text" style="display: none;">ඊළඟ මාතෘකාවට යන්න >></span>
+        </button>
+    </div>
+
+    <div class="topic-section" id="topic6">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation6')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic6"></span>
+                <span class="english-text">Encoding Systems (ASCII and Unicode)</span>
+                <span class="sinhala-text" style="display: none;">කේතීකරණ පද්ධති (ASCII සහ යුනිකෝඩ්)</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation6">
+            <p class="english-text">Encoding systems represent text characters using binary code. Unicode (16 bits) is essential for global languages like Sinhala, while ASCII (7/8 bits) is used for basic English characters.</p>
+            <p class="sinhala-text" style="display: none;">කේතීකරණ පද්ධති භාවිතා කරනුයේ ද්විමය කේතය භාවිතා කරමින් පෙළ අක්ෂර නිරූපණය කිරීමටයි. සිංහල වැනි ගෝලීය භාෂා සඳහා යුනිකෝඩ් (බිට් 16) අත්‍යවශ්‍ය වන අතර, මූලික ඉංග්‍රීසි අක්ෂර සඳහා ASCII (බිට් 7/8) භාවිතා කරයි。</p>
+        </div>
+    </div>
+    <div class="next-button-container" id="next6">
+        <button class="next-button embossed-style" onclick="showNextTopic(7)">
+            <span class="english-text">Go to Next Topic >></span>
+            <span class="sinhala-text" style="display: none;">ඊළඟ මාතෘකාවට යන්න >></span>
+        </button>
+    </div>
+    <hr style="display:none;" id="hr3">
+    
+    <h2 class="english-text" id="h2_os" style="display:none;">Operating Systems (OS)</h2>
+    <h2 class="sinhala-text" id="h2_os_sinhala" style="display: none;">මෙහෙයුම් පද්ධති (OS)</h2>
+
+    <div class="topic-section" id="topic7">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation7')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic7"></span>
+                <span class="english-text">Core OS Functions and Interface Types (GUI and CLI)</span>
+                <span class="sinhala-text" style="display: none;">මූලික OS කාර්යයන් සහ අතුරුමුහුණත් වර්ග (GUI සහ CLI)</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation7">
+            <p class="english-text">An Operating System is specialized software that manages the computer's resources.</p>
+            <p class="sinhala-text" style="display: none;">මෙහෙයුම් පද්ධතියක් යනු පරිගණකයේ සම්පත් කළමනාකරණය කරන විශේෂිත මෘදුකාංගයකි。</p>
+
+            <h3><span class="english-text">Key Functions of an OS</span><span class="sinhala-text" style="display: none;">OS එකක ප්‍රධාන කාර්යයන්</span></h3>
+            <p class="english-text">
+                <ul>
+                    <li>Process Management (Runs applications).</li>
+                    <li>Memory Management (Allocates RAM).</li>
+                    <li>File Management (Organizes storage).</li>
+                    <li>Device Management (Controls hardware, e.g., connecting a USB drive).</li>
+                    <li>User Interface (Allows user interaction).</li>
+                </ul>
+            </p>
+            <p class="sinhala-text" style="display: none;">
+                <ul>
+                    <li>ක්‍රියාවලි කළමනාකරණය (වැඩසටහන් ධාවනය කරයි).</li>
+                    <li>මතක කළමනාකරණය (RAM වෙන් කරයි).
+                    <li>ගොනු කළමනාකරණය (ගබඩාව සංවිධානය කරයි).</li>
+                    <li>උපාංග කළමනාකරණය (දෘඪාංග පාලනය කරයි, උදා: USB ධාවකයක් සම්බන්ධ කිරීම).</li>
+                    <li>පරිශීලක අතුරුමුහුණත (පරිශීලක අන්තර්ක්‍රියා සඳහා ඉඩ සලසයි).</li>
+                </ul>
+            </p>
+            
+            <h3><span class="english-text">Interface Types: GUI and CLI</span><span class="sinhala-text" style="display: none;">අතුරුමුහුණත් වර්ග: GUI සහ CLI</span></h3>
+            <p class="english-text">Graphical User Interface (GUI): Uses visual elements (icons, windows) for interaction.</p>
+            <p class="sinhala-text" style="display: none;">චිත්‍රක පරිශීලක අතුරුමුහුණත (GUI): අන්තර්ක්‍රියා සඳහා දෘශ්‍ය මූලද්‍රව්‍ය (අයිකන, කවුළු) භාවිතා කරයි。</p>
+            <p class="english-text">Command Line Interface (CLI): Requires users to type text-based commands to interact with the system. It offers faster control for experienced users.</p>
+            <p class="sinhala-text" style="display: none;">විධාන රේඛා අතුරුමුහුණත (CLI): පද්ධතිය සමඟ අන්තර් ක්‍රියා කිරීමට පරිශීලකයින් පෙළ මත පදනම් වූ විධාන ටයිප් කිරීම අවශ්‍ය වේ. එය පළපුරුදු පරිශීලකයින් සඳහා වේගවත් පාලනයක් ලබා දෙයි。</p>
+        </div>
+    </div>
+    <div class="next-button-container" id="next7">
+        <button class="next-button embossed-style" onclick="showNextTopic(8)">
+            <span class="english-text">Go to Next Topic >></span>
+            <span class="sinhala-text" style="display: none;">ඊළඟ මාතෘකාවට යන්න >></span>
+        </button>
+    </div>
+
+    <div class="topic-section" id="topic8">
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation8')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic8"></span>
+                <span class="english-text">Utility Software and Program Translators</span>
+                <span class="sinhala-text" style="display: none;">උපයෝගිතා මෘදුකාංග සහ වැඩසටහන් පරිවර්තක</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation8">
+            <p class="english-text">The OS includes Utility Software (උපයෝගිතා මෘදුකාංග) to maintain and manage the system.</p>
+            <p class="sinhala-text" style="display: none;">මෙහෙයුම් පද්ධතියට පද්ධතිය නඩත්තු කිරීම සහ කළමනාකරණය කිරීම සඳහා උපයෝගිතා මෘදුකාංග ඇතුළත් වේ。</p>
+
+            <h3><span class="english-text">Program Translators (Compilers and Interpreters)</span><span class="sinhala-text" style="display: none;">වැඩසටහන් පරිවර්තක (Compilers සහ Interpreters)</span></h3>
+            <p class="english-text">These convert high-level programming code into machine code (binary). Translators include Compilers (translates all at once) and Interpreters (translates line by line).</p>
+            <p class="sinhala-text" style="display: none;">මොවුන් ඉහළ මට්ටමේ වැඩසටහන් කේතය, යන්ත්‍ර කේතය (ද්විමය) බවට පරිවර්තනය කරයි. පරිවර්තකයන්ට Compilers (සියල්ල එකවර පරිවර්තනය කරයි) සහ Interpreters (රේඛාවෙන් රේඛාව පරිවර්තනය කරයි) ඇතුළත් වේ。</p>
+
+            <h3><span class="english-text">Disk Management and System Tools</span><span class="sinhala-text" style="display: none;">තැටි කළමනාකරණය සහ පද්ධති මෙවලම්</span></h3>
+            <p class="english-text">
+                 <ul>
+                    <li>Disk Optimization (Defragmentation): Organizes hard disk data for improved performance.</li>
+                    <li>Disk Checking (CHKDSK): Scans and repairs disk errors to prevent data loss.</li>
+                    <li>Disk Cleaning: Removes unnecessary files to free up space.</li>
+                    <li>Character Map: Displays special characters and symbols.</li>
+                </ul>
+            </p>
+            <p class="sinhala-text" style="display: none;">
+                 <ul>
+                    <li>තැටි ප්‍රශස්තකරණය (Defragmentation): කාර්ය සාධනය වැඩි දියුණු කිරීම සඳහා දෘඪ තැටි දත්ත සංවිධානය කරයි.</li>
+                    <li>තැටි පරීක්ෂා කිරීම (CHKDSK): තැටි දෝෂ පරිලෝකනය කර අලුත්වැඩියා කරයි.</li>
+                    <li>තැටි පිරිසිදු කිරීම: ඉඩ නිදහස් කර ගැනීම සඳහා අනවශ්‍ය ගොනු ඉවත් කරයි.</li>
+                    <li>අක්ෂර සිතියම: විශේෂ අක්ෂර සහ සංකේත පෙන්වයි.</li>
+                </ul>
+            </p>
+        </div>
+    </div>
+    <div class="next-button-container" id="next8">
+        <button class="next-button embossed-style" onclick="showNextTopic(9)">
+            <span class="english-text">Go to Recap Questions >></span>
+            <span class="sinhala-text" style="display: none;">පුනරීක්ෂණ ප්‍රශ්න වෙත යන්න >></span>
+        </button>
+    </div>
+    <hr style="display:none;" id="hr4">
+
+    <div class="topic-section" id="topic9">
+        <h2 class="english-text">Recap Questions</h2>
+        <h2 class="sinhala-text" style="display: none;">පුනරීක්ෂණ ප්‍රශ්න</h2>
+
+        <div class="topic-header" onclick="toggleExplanation(this, 'explanation_recap')">
+            <span class="header-content">
+                <span class="emoji-pointer" id="emoji-topic9"></span>
+                <span class="english-text">Test Your Knowledge (15 Questions)</span>
+                <span class="sinhala-text" style="display: none;">ඔබේ දැනුම පරීක්ෂා කරන්න (ප්‍රශ්න 15ක්)</span>
+            </span>
+            <span class="arrow-text">
+                <span class="english-text">Expand Me</span>
+                <span class="sinhala-text" style="display: none;">දිග හරින්න</span>
+                <span class="arrow">></span>
+            </span>
+        </div>
+        <div class="explanation" id="explanation_recap">
+            <h3><span class="english-text">Basic Components</span><span class="sinhala-text" style="display: none;">මූලික සංරචක</span></h3>
+            
+            <div class="question-set">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <span class="recap-question-num">Q1.</span>
+                    <span class="english-text">What are the four core categories of computer system components?</span>
+                    <span class="sinhala-text" style="display: none;">පරිගණක පද්ධති සංරචකවල ප්‍රධාන කාණ්ඩ හතර කුමක්ද?</span>
+                </div>
+                <div class="answer-box">
+                    <span class="english-text">Answer: Hardware, Software, Firmware, and Liveware.</span>
+                    <span class="sinhala-text" style="display: none;">පිළිතුර: දෘඪාංග, මෘදුකාංග, ස්ථිරාංග, සහ ජීවාංග.</span>
+                </div>
+            </div>
+            
+            <div class="question-set">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <span class="recap-question-num">Q2.</span>
+                    <span class="english-text">Explain the function of Firmware and provide one example.</span>
+                    <span class="sinhala-text" style="display: none;">ස්ථිරාංග වල කාර්යය පැහැදිලි කර උදාහරණයක් දෙන්න.</span>
+                </div>
+                <div class="answer-box">
+                    <span class="english-text">Answer: Low-level software embedded in hardware (e.g., BIOS/UEFI) that provides essential control.</span>
+                    <span class="sinhala-text" style="display: none;">පිළිතුර: දෘඪාංගවල ස්ථිරවම කාවැදී ඇති පහළ මට්ටමේ මෘදුකාංගය (උදා: BIOS/UEFI).</span>
+                </div>
+            </div>
+
+            <div class="question-set">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <span class="recap-question-num">Q3.</span>
+                    <span class="english-text">Define Bloatware and state its main negative impact on a system.</span>
+                    <span class="sinhala-text" style="display: none;">Bloatware යනු කුමක්දැයි නිර්වචනය කර පද්ධතියකට එයින් ඇති ප්‍රධාන ඍණාත්මක බලපෑම සඳහන් කරන්න.</span>
+                </div>
+                <div class="answer-box">
+                    <span class="english-text">Answer: Pre-installed, rarely used software that unnecessarily consumes system resources and slows the system down.</span>
+                    <span class="sinhala-text" style="display: none;">පිළිතුර: නව පරිගණකයක කලින් ස්ථාපනය කර ඇති, කලාතුරකින් භාවිතා වන මෘදුකාංග. එය පද්ධතිය මන්දගාමී කරයි.</span>
+                </div>
+            </div>
+            
+            <h3><span class="english-text">Processing and Storage</span><span class="sinhala-text" style="display: none;">සැකසුම් සහ ගබඩාව</span></h3>
+            
+            <div class="question-set">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <span class="recap-question-num">Q4.</span>
+                    <span class="english-text">Name the three core components of the CPU.</span>
+                    <span class="sinhala-text" style="display: none;">CPU හි මූලික සංරචක තුන නම් කරන්න.</span>
+                </div>
+                <div class="answer-box">
+                    <span class="english-text">Answer: ALU (Arithmetic Logic Unit), CU (Control Unit), and Registers.</span>
+                    <span class="sinhala-text" style="display: none;">පිළිතුර: ALU (ගණිතමය හා තාර්කික ඒකකය), CU (පාලන ඒකකය), සහ රෙජිස්තර.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="hint-emoji-container">
+        <div class="hint-emoji" onclick="showHint()" id="hint-emoji-button">💡</div>
+    </div>
+</div>
+
+<div id="hint-popup-overlay" onclick="closeHintPopup()">
+    <div id="hint-popup-box" onclick="event.stopPropagation()">
+        <span id="hint-popup-close" onclick="closeHintPopup()">×</span>
+        <h3 id="hint-popup-title"></h3>
+        <p id="hint-popup-text"></p>
+    </div>
+</div>
+
+<script>
+    const langToggleBtn = document.getElementById('lang-toggle');
+    const englishElements = document.querySelectorAll('.english-text');
+    const sinhalaElements = document.querySelectorAll('.sinhala-text');
+    const allTopics = document.querySelectorAll('.topic-section');
+    const allNextButtons = document.querySelectorAll('.next-button-container');
+    const startScreen = document.getElementById('start-screen');
+    const startButtonOuter = document.getElementById('start-button-outer');
+    const allHeaders = document.querySelectorAll('h2');
+    
+    let isEnglish = true;
+    let currentTopicIndex = 0;
+    const pointingEmojis = ['👉', '👇', '🧠', '💡', '🧐', '⚡️', '🌟', '🎯', '✨', '🔥'];
+    
+    // Randomization Arrays
+    const topicEntranceAnimations = [
+        'anim-slide-in-left',
+        'anim-rotate-fade-in',
+        'anim-scale-up-bounce',
+        'anim-unusual-entrance'
+    ];
+    
+    // Darker Topic Header Colors for better contrast
+    const topicColors = [
+        '#3949ab', // Indigo
+        '#f4511e', // Deep Orange
+        '#00897b', // Dark Teal
+        '#d84315', // Orange 
+        '#5d4037', // Brown
+        '#689f38', // Lime Green
+        '#ff5722'  // Deep Orange
+    ];
+    
+    // Dark Theme Answer Gradients (for recap)
+    const darkAnswerGradients = [
+        { gradient: 'linear-gradient(135deg, #388e3c 0%, #4caf50 100%)', cone: '#388e3c' }, // Dark Green
+        { gradient: 'linear-gradient(135deg, #d32f2f 0%, #f44336 100%)', cone: '#d32f2f' }, // Dark Red
+        { gradient: 'linear-gradient(135deg, #1976d2 0%, #2196f3 100%)', cone: '#1976d2' }, // Dark Blue
+        { gradient: 'linear-gradient(135deg, #fbc02d 0%, #ffeb3b 100%)', cone: '#fbc02d' } // Dark Yellow
+    ];
+    
+    // Map topic index to hint data and popup color
+    const HINTS = {
+        1: {
+            color: '#ff9800', // Orange
+            englishTitle: 'Hint: Firmware vs. Software',
+            sinhalaTitle: 'ඉඟිය: ස්ථිරාංග සහ මෘදුකාංග',
+            englishText: 'Firmware (BIOS/UEFI) provides the low-level instructions to start the hardware, bridging the gap between hardware and OS. It is less flexible than regular Software.',
+            sinhalaText: 'ස්ථිරාංග (BIOS/UEFI) දෘඪාංග ආරම්භ කිරීමට පහළ මට්ටමේ උපදෙස් සපයන අතර, දෘඪාංග සහ OS අතර පරතරය පියවයි. එය සාමාන්‍ය මෘදුකාංගවලට වඩා නම්‍යශීලී නොවේ.'
+        },
+        2: {
+            color: '#4caf50', // Green
+            englishTitle: 'Hint: Registers are the Fastest Storage!',
+            sinhalaTitle: 'ඉඟිය: රෙජිස්තර වේගවත්ම ගබඩාවයි!',
+            englishText: 'Registers are tiny storage units *inside* the CPU. They are the fastest type of memory in the entire system, crucial for the CPU to hold data during the fetch-execute cycle.',
+            sinhalaText: 'රෙජිස්තර යනු CPU තුළ ඇති ඉතා කුඩා ගබඩා ඒකක වේ. ඒවා සම්පූර්ණ පද්ධතියේ ඇති වේගවත්ම මතක වර්ගය වන අතර, ලබා ගැනීම-ක්‍රියාත්මක කිරීමේ චක්‍රය අතරතුර දත්ත රඳවා ගැනීමට CPU සඳහා ඉතා වැදගත් වේ.'
+        },
+        4: {
+            color: '#ffc107', // Amber
+            englishTitle: 'Hint: Non-Impact vs. Impact',
+            sinhalaTitle: 'ඉඟිය: ඝට්ටන නොවන සහ ඝට්ටන',
+            englishText: 'The easiest way to remember is: Impact printers (like Dot Matrix) are NOISY because they strike the paper. Non-Impact printers (Inkjet, Laser) are QUIETER as nothing physically hits the paper.',
+            sinhalaText: 'මතක තබා ගැනීමට ඇති පහසුම ක්‍රමය නම්: ඝට්ටන මුද්‍රණ යන්ත්‍ර (ඩොට් මැට්‍රික්ස් වැනි) කඩදාසියට ගැටෙන නිසා ශබ්ද නගයි. ඝට්ටන නොවන මුද්‍රණ යන්ත්‍ර (ඉන්ක්ජෙට්, ලේසර්) කඩදාසියට භෞතිකව කිසිවක් නොගැටෙන නිසා නිහඬ වේ.'
+        },
+        5: {
+            color: '#00bcd4', // Cyan
+            englishTitle: 'Hint: Base 2, 8, and 10',
+            sinhalaTitle: 'ඉඟිය: පාදය 2, 8, සහ 10',
+            englishText: 'The base (or radix) determines the number of unique digits used. For example, Base 2 (Binary) uses 0 and 1. To convert Base N to Base 10, use the expansion method (positional weights).',
+            sinhalaText: 'පාදය (හෝ රාමු පාදය) භාවිතා කරන අද්විතීය ඉලක්කම් ගණන තීරණය කරයි. උදාහරණයක් ලෙස, පාදය 2 (ද්විමය) 0 සහ 1 භාවිතා කරයි. පාදය N සිට පාදය 10 දක්වා පරිවර්තනය කිරීමට, ව්‍යාප්ති ක්‍රමය (ස්ථානීය බර) භාවිතා කරන්න.'
+        },
+        7: {
+            color: '#3f51b5', // Indigo
+            englishTitle: 'Hint: The OS is a Resource Manager',
+            sinhalaTitle: 'ඉඟිය: OS යනු සම්පත් කළමනාකරුය',
+            englishText: 'Think of the OS as the principal of a school. It manages all the key resources: the time (CPU processes), the space (memory/storage), and the tools (devices).',
+            sinhalaText: 'OS එක පාසලක විදුහල්පතිවරයා ලෙස සිතන්න. එය සියලුම ප්‍රධාන සම්පත් කළමනාකරණය කරයි: වේලාව (CPU ක්‍රියාවලි), ඉඩ (මතකය/ගබඩාව), සහ මෙවලම් (උපාංග).'
+        },
+        9: {
+            color: '#e91e63', // Pink
+            englishTitle: 'Hint: Recap Focus',
+            sinhalaTitle: 'ඉඟිය: පුනරීක්ෂණ අවධානය',
+            englishText: 'Remember to revise the functions of Utility Software (Defragmentation, CHKDSK) and the difference between Compilers (all at once) and Interpreters (line by line)!',
+            sinhalaText: 'උපයෝගිතා මෘදුකාංගවල (Defragmentation, CHKDSK) කාර්යයන් සහ Compilers (සියල්ල එකවර) සහ Interpreters (රේඛාවෙන් රේඛාව) අතර වෙනස නැවත පරීක්ෂා කිරීමට මතක තබා ගන්න!'
+        },
+        // Fallback hint for topics without a specific one
+        default: {
+            color: '#607d8b', // Blue Gray
+            englishTitle: 'General Hint',
+            sinhalaTitle: 'සාමාන්‍ය ඉඟිය',
+            englishText: 'Always focus on the *function* of each component. How does it work, and why is it needed? For example, the Control Unit (CU) coordinates the CPU.',
+            sinhalaText: 'සෑම සංරචකයකම *කාර්යය* කෙරෙහි සැමවිටම අවධානය යොමු කරන්න. එය ක්‍රියා කරන්නේ කෙසේද, සහ එය අවශ්‍ය වන්නේ ඇයි? උදාහරණයක් ලෙස, පාලන ඒකකය (CU) CPU සම්බන්ධීකරණය කරයි.'
+        }
+    };
+
+    // --- Utility Functions ---
+
+    function getRandomColor() {
+        const colors = ['#64b5f6', '#81c784', '#ffb74d', '#ba68c8', '#4fc3f7', '#f06292'];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // Simple color lightening utility (for border contrast)
+    function getLighterColor(hex) {
+        // Parse hex to RGB
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+
+        // Function to lighten component by a fixed amount, capping at 255
+        const light = (val) => Math.min(255, val + 50);
+
+        const newR = light(r);
+        const newG = light(g);
+        const newB = light(b);
+
+        // Convert back to hex
+        return `#${newR.toString(16).padStart(2, '0')}${newG.toString(16).padStart(2, '0')}${newB.toString(16).padStart(2, '0')}`;
+    }
+
+    function applyRandomColors() {
+        const color = getRandomColor();
+        
+        if (startButtonOuter) {
+            startButtonOuter.style.borderColor = color;
+        }
+
+        allNextButtons.forEach(container => {
+            const button = container.querySelector('.next-button');
+            if (button) {
+                // Use a light, contrasting color for the next button on the dark theme
+                button.style.backgroundColor = '#90caf9'; 
+            }
+        });
+
+        const startButton = document.querySelector('.start-button');
+        if (startButton) {
+            // Give the start button a vibrant color
+            startButton.style.backgroundColor = getRandomColor();
+        }
+    }
+
+    function updateEmojiPointers() {
+        allTopics.forEach((topic, index) => {
+            const emojiSpan = document.getElementById(`emoji-topic${index + 1}`);
+            if (emojiSpan) {
+                if (index + 1 === currentTopicIndex) {
+                    const randomEmoji = pointingEmojis[Math.floor(Math.random() * pointingEmojis.length)];
+                    emojiSpan.textContent = randomEmoji;
+                } else {
+                    emojiSpan.textContent = ''; 
+                }
+            }
+        });
+    }
+
+    // --- Analog Clock Functionality ---
+    function updateClock() {
+        const now = new Date();
+        const seconds = now.getSeconds();
+        const minutes = now.getMinutes();
+        const hours = now.getHours() % 12; 
+
+        // 12 o'clock = 0 degrees (top)
+
+        // Seconds: 6 degrees per second
+        const secondsDegrees = seconds * 6;
+        // Minutes: 6 degrees per minute + (seconds/60 * 6) for smooth movement
+        const minutesDegrees = minutes * 6 + (seconds / 60) * 6;
+        // Hours: 30 degrees per hour + (minutes/60 * 30) for smooth movement
+        const hoursDegrees = hours * 30 + (minutes / 60) * 30;
+
+        document.getElementById('second-hand').style.transform = `rotate(${secondsDegrees}deg)`;
+        document.getElementById('minute-hand').style.transform = `rotate(${minutesDegrees}deg)`;
+        document.getElementById('hour-hand').style.transform = `rotate(${hoursDegrees}deg)`;
+    }
+
+
+    // --- Main Flow Logic ---
+
+    function startNote() {
+        startScreen.style.display = 'none';
+        currentTopicIndex = 1;
+        showCurrentTopic();
+        applyRandomColors(); 
+        updateEmojiPointers();
+    }
+
+    function showCurrentTopic() {
+        // Hide all topics and next buttons
+        allTopics.forEach(topic => {
+             topic.style.display = 'none';
+             topic.classList.forEach(className => {
+                if (className.startsWith('anim-')) {
+                    topic.classList.remove(className);
+                }
+            });
+             // Clear all anim-ready classes and set base opacity for elements inside
+             const explanation = topic.querySelector('.explanation');
+             if (explanation) {
+                 explanation.querySelectorAll('p, ul > li, h3, .example-box, table, .question-set').forEach(el => {
+                    el.classList.remove('anim-ready');
+                    el.style.animationDelay = '0s';
+                    el.style.opacity = '0';
+                });
+             }
+        });
+        allNextButtons.forEach(btn => btn.style.display = 'none');
+        allHeaders.forEach(h => h.style.display = 'none');
+        document.querySelectorAll('hr').forEach(hr => hr.style.display = 'none');
+        
+
+        
+        // Find and show the current topic
+        const currentTopic = document.getElementById(`topic${currentTopicIndex}`);
+        if (currentTopic) {
+            currentTopic.style.display = 'block';
+            
+            // 1. Apply Random Animation
+            const randomAnimClass = topicEntranceAnimations[Math.floor(Math.random() * topicEntranceAnimations.length)];
+            currentTopic.classList.add('visible', randomAnimClass); 
+
+            // 2. Apply Random Topic Header Color
+            const randomColor = topicColors[Math.floor(Math.random() * topicColors.length)];
+            const header = currentTopic.querySelector('.topic-header');
+            if (header) {
+                header.style.backgroundColor = randomColor;
+                header.style.color = '#ffffff'; 
+                header.querySelector('.arrow-text').style.color = '#ffffff';
+            }
+            
+            // Show necessary H2 headers before the topic if it's a section start
+            const isEnglishDisplay = isEnglish;
+            if (currentTopicIndex === 4) { 
+                 document.getElementById('h2_output').style.display = isEnglishDisplay ? 'block' : 'none';
+                 document.getElementById('h2_output_sinhala').style.display = isEnglishDisplay ? 'none' : 'block';
+                 document.getElementById('hr1').style.display = 'block';
+            } else if (currentTopicIndex === 5) { 
+                 document.getElementById('h2_number').style.display = isEnglishDisplay ? 'block' : 'none';
+                 document.getElementById('h2_number_sinhala').style.display = isEnglishDisplay ? 'none' : 'block';
+                 document.getElementById('hr2').style.display = 'block';
+            } else if (currentTopicIndex === 7 || currentTopicIndex === 9) { 
+                 document.getElementById('h2_os').style.display = isEnglishDisplay ? 'block' : 'none';
+                 document.getElementById('h2_os_sinhala').style.display = isEnglishDisplay ? 'none' : 'block';
+                 if (currentTopicIndex === 7) document.getElementById('hr3').style.display = 'block';
+                 if (currentTopicIndex === 9) document.getElementById('hr4').style.display = 'block';
+            }
+
+            // Ensure explanation is closed and next button hidden initially
+            const explanation = currentTopic.querySelector('.explanation');
+            const headerToggle = currentTopic.querySelector('.topic-header');
+            if (explanation) {
+                explanation.style.display = 'none';
+                headerToggle.classList.remove('open');
+                explanation.classList.remove('expanded');
+            }
+        } else if (currentTopicIndex > 9) {
+            // After the last topic (9), ensure the recap is visible
+            const recapTopic = document.getElementById('topic9');
+            recapTopic.style.display = 'block';
+            recapTopic.classList.add('visible', 'anim-slide-in-left');
+            document.getElementById('hr4').style.display = 'block';
+        }
+    }
+
+    function showNextTopic(nextIndex) {
+        document.getElementById(`next${currentTopicIndex}`).style.display = 'none';
+        
+        const currentTopic = document.getElementById(`topic${currentTopicIndex}`);
+        if (currentTopic) {
+            currentTopic.style.display = 'none';
+            currentTopic.classList.remove('visible');
+             // Clear all anim-ready classes on transition
+             const explanation = currentTopic.querySelector('.explanation');
+             if (explanation) {
+                explanation.querySelectorAll('p, ul > li, h3, .example-box, table, .question-set').forEach(el => {
+                    el.classList.remove('anim-ready');
+                    el.style.opacity = '0';
+                });
+             }
+        }
+
+        currentTopicIndex = nextIndex;
+        showCurrentTopic();
+        applyRandomColors(); 
+        updateEmojiPointers();
+    }
+
+    // --- Explanation Toggle Logic with Staggered Fade-in Effect ---
+
+    function toggleExplanation(header, explanationId) {
+        const explanation = document.getElementById(explanationId);
+        const isOpen = header.classList.contains('open');
+
+        // 1. CLEANUP/CLOSING LOGIC
+        // Close all other explanations (Accordion behavior)
+        document.querySelectorAll('.explanation').forEach(exp => {
+            const expHeader = exp.previousElementSibling;
+            if (expHeader && expHeader !== header) {
+                expHeader.classList.remove('open');
+            }
+            exp.classList.remove('expanded');
+            if (exp !== explanation) {
+                exp.style.display = 'none';
+            }
+            // CLEANUP: Reset animation state instantly and set initial opacity
+            exp.querySelectorAll('p, ul > li, h3, .example-box, table, .question-set').forEach(el => {
+                el.classList.remove('anim-ready');
+                el.style.animationDelay = '0s';
+                el.style.opacity = '0'; 
+            });
+        });
+        
+        // Hide next buttons for others
+        allNextButtons.forEach(btn => btn.style.display = 'none');
+        
+        // Reset answer boxes in recap section
+         document.querySelectorAll('.answer-box').forEach(box => {
+            box.classList.remove('active');
+            box.style.display = 'none';
+        });
+
+        if (isOpen) {
+            explanation.style.display = 'none';
+            header.classList.remove('open');
+            explanation.classList.remove('expanded');
+            return; 
+        }
+
+        // 2. OPENING LOGIC
+        
+        // Show explanation with zoom-in animation
+        explanation.style.display = 'block';
+        header.classList.add('open');
+        explanation.classList.add('expanded'); 
+
+        // UPDATED: Include .question-set for recap animation
+        const elementsToAnimate = explanation.querySelectorAll('p, ul > li, h3, .example-box, table, .question-set');
+        let staggerDelayMs = 450; // Delay start after the main container zoom-in (400ms)
+
+        elementsToAnimate.forEach((el, index) => {
+            // Check if the element belongs to the currently visible language before applying animation
+            const isEnglishEl = el.classList.contains('english-text');
+            const isSinhalaEl = el.classList.contains('sinhala-text');
+            
+            // Logic to determine if the element should be animated
+            let shouldAnimate = true;
+            if (isEnglishEl && !isEnglish) {
+                shouldAnimate = false;
+            } else if (isSinhalaEl && isEnglish) {
+                shouldAnimate = false;
+            }
+
+            // Only apply animation if it's not explicitly hidden by the language toggle
+            if (shouldAnimate) {
+                // Calculate delay for each element (staggering)
+                const currentDelay = staggerDelayMs + (index * 150); // 150ms stagger between elements
+                
+                // Apply animation class and delay
+                el.classList.add('anim-ready');
+                el.style.animationDelay = `${currentDelay}ms`;
+                el.style.opacity = '0'; // Ensure initial state for animation
+            } else {
+                 // Ensure hidden elements remain hidden
+                 el.classList.remove('anim-ready');
+                 el.style.opacity = '0';
+            }
+        });
+
+        // Show the "Go" button for the current topic only
+        const nextBtnContainer = document.getElementById(`next${currentTopicIndex}`);
+        if (nextBtnContainer) {
+            // Calculate max animation time + buffer
+            const maxDelay = staggerDelayMs + (elementsToAnimate.length * 150) + 500;
+            setTimeout(() => {
+                nextBtnContainer.style.display = 'block';
+            }, maxDelay); 
+        }
+    }
+    
+    // --- Recap Answer Toggle Logic (3D Cone effect with Dark Gradient) ---
+
+    function toggleAnswer(headerElement) {
+        const answerBox = headerElement.nextElementSibling;
+        const isAnswerVisible = answerBox.classList.contains('active');
+
+        // Close other answers in the same section
+        const parentRecap = headerElement.closest('#explanation_recap');
+        if (parentRecap) {
+            parentRecap.querySelectorAll('.answer-box').forEach(box => {
+                if (box !== answerBox) {
+                    box.classList.remove('active');
+                    box.style.display = 'none';
+                }
+            });
+        }
+
+        if (isAnswerVisible) {
+            answerBox.classList.remove('active');
+            answerBox.style.display = 'none';
+        } else {
+            // --- Apply Random Dark Gradient and Cone Color ---
+            const randomItem = darkAnswerGradients[Math.floor(Math.random() * darkAnswerGradients.length)];
+            answerBox.style.background = randomItem.gradient;
+            answerBox.style.setProperty('--cone-color', randomItem.cone);
+            
+            // Show the current answer with 3D effect and fade-in
+            answerBox.style.display = 'block';
+            setTimeout(() => {
+                answerBox.classList.add('active');
+            }, 10);
+        }
+    }
+
+    // --- Language Toggle Logic ---
+
+    function toggleLanguage() {
+        isEnglish = !isEnglish;
+        const newLang = isEnglish ? 'සිංහල / Sinhala' : 'English / ඉංග්‍රීසි';
+        langToggleBtn.textContent = newLang;
+
+        const isEnglishDisplay = isEnglish;
+
+        englishElements.forEach(el => {
+            if (!el.closest('table')) {
+                el.style.display = isEnglishDisplay ? '' : 'none';
+            }
+        });
+
+        sinhalaElements.forEach(el => {
+            if (!el.closest('table')) {
+                el.style.display = isEnglishDisplay ? 'none' : '';
+            }
+        });
+
+        // Handle table cells 
+        document.querySelectorAll('th, td').forEach(cell => {
+             const parentTable = cell.closest('table');
+             if (parentTable && cell.classList.contains('english-text')) {
+                 cell.style.display = isEnglishDisplay ? 'table-cell' : 'none';
+             } else if (parentTable && cell.classList.contains('sinhala-text')) {
+                 cell.style.display = isEnglishDisplay ? 'none' : 'table-cell';
+             }
+        });
+
+        // Reapply H2 visibility based on current topic
+        if (currentTopicIndex >= 1) {
+            showCurrentTopic();
+        }
+        
+        // If hint popup is open, update its language
+        if (document.getElementById('hint-popup-overlay').style.display === 'flex') {
+            // Re-call showHint to update content based on new language
+            showHint(); 
+        }
+    }
+    
+    // --- Hint Popup Functions ---
+    
+    function showHint() {
+        const hintData = HINTS[currentTopicIndex] || HINTS.default;
+        const popupBox = document.getElementById('hint-popup-box');
+        const popupOverlay = document.getElementById('hint-popup-overlay');
+        const popupTitle = document.getElementById('hint-popup-title');
+        const popupText = document.getElementById('hint-popup-text');
+
+        // 1. Set content based on language
+        popupTitle.innerHTML = isEnglish ? hintData.englishTitle : hintData.sinhalaTitle;
+        popupText.innerHTML = isEnglish ? hintData.englishText : hintData.sinhalaText;
+        
+        // 2. Apply dynamic color
+        popupBox.style.backgroundColor = hintData.color;
+        // Set a matching border color (slightly lighter/brighter version of the main color)
+        const borderColor = getLighterColor(hintData.color); 
+        popupBox.style.borderColor = borderColor;
+        
+        // 3. Display popup
+        popupOverlay.style.display = 'flex';
+    }
+
+    function closeHintPopup() {
+        document.getElementById('hint-popup-overlay').style.display = 'none';
+    }
+
+    // --- NEW: Print Functionality ---
+    function printAsPDF() {
+        // 1. Temporarily change the body class to control which language is printed
+        // If the current display is Sinhala, add a class to hide English content in the print CSS
+        if (!isEnglish) {
+            document.body.classList.add('sinhala-print');
+        } else {
+            document.body.classList.remove('sinhala-print');
+        }
+        
+        // 2. Expand all topics (The @media print CSS already handles displaying .explanation)
+        // However, we explicitly force all section headers to be "open" in case the media query is insufficient.
+        document.querySelectorAll('.topic-header').forEach(header => {
+            header.classList.add('open');
+        });
+
+        // 3. Call the browser's print function
+        window.print();
+        
+        // 4. Clean up the temporary class after printing (or print dialog is closed)
+        document.body.classList.remove('sinhala-print');
+        document.querySelectorAll('.topic-header').forEach(header => {
+            header.classList.remove('open');
+        });
+    }
+
+    // --- Initialization ---
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Hide all elements initially except start screen
+        allTopics.forEach(topic => topic.style.display = 'none');
+        allNextButtons.forEach(btn => btn.style.display = 'none');
+        allHeaders.forEach(h => h.style.display = 'none');
+        document.querySelectorAll('hr').forEach(hr => hr.style.display = 'none');
+        // NOTE: Start screen display is managed by the CSS/JS interaction at the end of the script
+        startScreen.style.display = 'flex'; 
+
+        // Set initial language (toggle twice to start in English but set the button text correctly)
+        // Adjust the display of the Start Button text after language toggle
+        toggleLanguage(); 
+        toggleLanguage(); 
+        
+        applyRandomColors();
+
+        // Attach click listeners for Recap Questions (if not already done via inline onclick)
+        document.querySelectorAll('.question-header').forEach(header => {
+            header.onclick = function() { toggleAnswer(this); };
+        });
+        
+        // Set click handler for hint button
+        document.getElementById('hint-emoji-button').onclick = showHint;
+        
+        // Close popup when escape is pressed
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeHintPopup();
+            }
+        });
+        
+        // Initialize and start analog clock
+        updateClock();
+        setInterval(updateClock, 1000);
+    });
+
+    // Add event listener for the language toggle button
+    langToggleBtn.addEventListener('click', toggleLanguage);
+</script>
+</body>
+</html>
